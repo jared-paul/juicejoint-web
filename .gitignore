@@ -1,14 +1,11 @@
-node_modules
 .DS_Store
-dist
-dist-ssr
 *.local
-count.txt
 .env
-.nitro
-.tanstack
-.wrangler
-.output
-.vinxi
+count.txt
 todos.json
 .vscode
+
+# Hugo
+/public/
+/resources/_gen/
+/.hugo_build.lock

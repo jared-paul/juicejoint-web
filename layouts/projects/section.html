@@ -1,0 +1,45 @@
+{{ define "main" }}
+  <p><a href="{{ "/" | relURL }}">Home</a> &gt; {{ .Title }}</p>
+
+  <hr />
+
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+
+  {{ with .Params.long_description }}<p>{{ . }}</p>{{ end }}
+
+  {{ $links := slice }}
+  {{ with .Params.links }}
+    {{ with .github }}{{ $links = $links | append (dict "url" . "label" "GitHub Repository") }}{{ end }}
+    {{ with .demo }}{{ $links = $links | append (dict "url" . "label" "Live Demo") }}{{ end }}
+    {{ with .website }}{{ $links = $links | append (dict "url" . "label" "Website") }}{{ end }}
+  {{ end }}
+  {{ with $links }}
+    <h2>Links</h2>
+    <ul>
+      {{ range . }}
+        <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+  <hr />
+
+  <h2>Posts</h2>
+
+  {{ with .RegularPages.ByDate.Reverse }}
+    <ul>
+      {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> - {{ .Date | time.Format "January 2, 2006" }}</li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p>No posts yet.</p>
+  {{ end }}
+
+  <hr />
+
+  <p><a href="{{ "/" | relURL }}">Back to Home</a></p>
+{{ end }}

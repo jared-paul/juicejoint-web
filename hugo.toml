@@ -1,0 +1,16 @@
+baseURL = "/"
+locale = "en-us"
+title = "Jared Paul"
+enableRobotsTXT = false
+
+[params]
+  lastUpdated = "January 2026"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github-dark"
+    noClasses = true
+
+[taxonomies]

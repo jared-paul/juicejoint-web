@@ -1,0 +1,11 @@
+{{ with (site.GetPage "/projects").Sections.ByWeight }}
+  <ul>
+    {{ range . }}
+      <li{{ with .Params.anchor }} id="{{ . }}"{{ end }}>
+        <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> - {{ .Description }}
+      </li>
+    {{ end }}
+  </ul>
+{{ else }}
+  <p>No projects yet.</p>
+{{ end }}
